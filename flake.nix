@@ -43,6 +43,7 @@
           pkgs.typst
           pkgs.typstyle
           go-task
+          (pkgs.runCommand "bsd-sed" { } "mkdir -p $out/bin; ln -s /usr/bin/sed $out/bin/sed") # sed, BSD before stdenv gnused
         ];
 
         TYPST_FONT_PATHS = "${fonts}";
